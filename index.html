@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Emoji falante – lica‑i</title>
+<style>
+  body { margin:0; display:flex; justify-content:center; align-items:center; height:100vh; background:#f0f0f0; }
+  canvas { background:#fff; border:1px solid #ccc; }
+</style>
+</head>
+<body>
+<canvas id="emoji" width="300" height="300"></canvas>
+<script>
+const canvas = document.getElementById('emoji');
+const ctx = canvas.getContext('2d');
+const cx = canvas.width/2;
+const cy = canvas.height/2;
+const radius = 100;
+let mouthOpen = 0;
+let direction = 1;
+const speed = 0.02;
+function drawFace(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI*2);
+  ctx.strokeStyle = '#000';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  const eyeOffsetX = 35, eyeOffsetY = 30, eyeRadius = 12;
+  ctx.beginPath();
+  ctx.arc(cx - eyeOffsetX, cy - eyeOffsetY, eyeRadius, 0, Math.PI*2);
+  ctx.moveTo(cx + eyeOffsetX - eyeRadius, cy - eyeOffsetY);
+  ctx.arc(cx + eyeOffsetX, cy - eyeOffsetY, eyeRadius, 0, Math.PI*2);
+  ctx.stroke();
+  const mouthWidth = 60;
+  const maxMouthHeight = 30;
+  const mouthHeight = mouthOpen * maxMouthHeight;
+  ctx.beginPath();
+  ctx.moveTo(cx - mouthWidth/2, cy + 30);
+  ctx.quadraticCurveTo(cx, cy + 30 + mouthHeight, cx + mouthWidth/2, cy + 30);
+  ctx.stroke();
+}
+function animate(){
+  mouthOpen += direction * speed;
+  if(mouthOpen >= 1){ mouthOpen = 1; direction = -1; }
+  if(mouthOpen <= 0){ mouthOpen = 0; direction = 1; }
+  drawFace();
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
